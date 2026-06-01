@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pengumuman Kelulusan SD Negeri 3 Pejawaran</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 700px;
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 25px;
+      padding: 40px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    h1 {
+      font-size: 34px;
+      margin-bottom: 10px;
+      color: #facc15;
+    }
+
+    h2 {
+      font-size: 22px;
+      margin-bottom: 30px;
+      font-weight: 400;
+    }
+
+    input {
+      width: 100%;
+      padding: 15px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.2);
+      margin-bottom: 20px;
+      font-size: 16px;
+      background: rgba(255, 255, 255, 0.9);
+      color: #111827;
+      outline: none;
+    }
+    
+    input:focus {
+      border-color: #facc15;
+      box-shadow: 0 0 10px rgba(250, 204, 21, 0.5);
+    }
+
+    button {
+      padding: 15px 30px;
+      border: none;
+      border-radius: 12px;
+      background: #facc15;
+      color: #111827;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      width: 100%;
+    }
+
+    button:hover {
+      transform: scale(1.02);
+      background: #fde047;
+    }
+
+    .result {
+      margin-top: 30px;
+      padding: 25px;
+      border-radius: 20px;
+      display: none;
+      animation: fadeIn 0.6s ease forwards;
+    }
+
+    .lulus {
+      background: rgba(34,197,94,0.15);
+      border: 2px solid #22c55e;
+    }
+
+    .tidak {
+      background: rgba(239,68,68,0.15);
+      border: 2px solid #ef4444;
+    }
+
+    .status {
+      font-size: 40px;
+      font-weight: bold;
+      margin-top: 15px;
+      color: #4ade80;
+      letter-spacing: 2px;
+    }
+
+    .footer {
+      margin-top: 35px;
+      font-size: 13px;
+      color: #9ca3af;
+      line-height: 1.6;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 20px;
+    }
+
+    .info {
+      margin-top: 20px;
+      text-align: left;
+      line-height: 2;
+      background: rgba(0,0,0,0.2);
+      padding: 20px;
+      border-radius: 12px;
+    }
+    
+    .info p {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    
+    .info p span {
+      text-align: right;
+      font-weight: 500;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <h1>Pengumuman Kelulusan</h1>
+  <h2>Kelas VI SD Negeri 3 Pejawaran<br>Tahun Ajaran 2025/2026</h2>
+
+  <input type="text" id="nama" placeholder="Masukkan Nama Lengkap / Panggilan Siswa" onkeyup="checkEnter(event)">
+  <button onclick="cekKelulusan()">Lihat Hasil Kelulusan</button>
+
+  <div class="result" id="hasil"></div>
+
+  <div class="footer">
+    Jika ada perbedaan hasil pengumuman online dan manual maka yang menjadi acuan adalah dokumen kelulusan yang disahkan dan ditandatangani oleh kepala sekolah.
+  </div>
+
+</div>
+
+<script>
+const dataSiswa = [
+  { nama: "AFAF AZAHRA", nisn: "3149642880", nis: "733", ttl: "Banjarnegara, 22 Mei 2014", orangtua: "PAIDA", status: "Lulus" },
+  { nama: "AFIT MAULANA RAMDAN", nisn: "0147123673", nis: "734", ttl: "Banjarnegara, 10 Juli 2014", orangtua: "SLAMET SETYAWAN", status: "Lulus" },
+  { nama: "ALFI MUNASIFAH", nisn: "0141221223", nis: "735", ttl: "Banjarnegara, 7 Februari 2014", orangtua: "MISNO", status: "Lulus" },
+  { nama: "ALVINE AIRLANGGA", nisn: "0138052980", nis: "736", ttl: "Banjarnegara, 26 September 2013", orangtua: "WALUYO", status: "Lulus" },
+  { nama: "AQILA KHAIRUM NISA", nisn: "0139084651", nis: "719", ttl: "Banjarnegara, 29 Juni 2013", orangtua: "EKO", status: "Lulus" },
+  { nama: "ASRAF KHOIRUL PRATAMA", nisn: "3132781831", nis: "737", ttl: "Wonosobo, 8 Desember 2013", orangtua: "MAHYONO", status: "Lulus" },
+  { nama: "DIMAS PRASETIYO", nisn: "0138217123", nis: "722", ttl: "Banjarnegara, 22 Januari 2013", orangtua: "AGUS", status: "Lulus" },
+  { nama: "FINATUN HASANAH", nisn: "3130750685", nis: "738", ttl: "Banjarnegara, 13 Oktober 2013", orangtua: "PADI", status: "Lulus" },
+  { nama: "HABI MAULANA RIFAI", nisn: "0149618336", nis: "739", ttl: "Banjarnegara, 21 Januari 2014", orangtua: "SUBIAR", status: "Lulus" },
+  { nama: "IKBAL RAMDANI", nisn: "0134286372", nis: "723", ttl: "Banjarnegara, 27 Juli 2013", orangtua: "MESTIONO", status: "Lulus" },
+  { nama: "IQROM MAULANA PUTRA", nisn: "0133788236", nis: "740", ttl: "Banjarnegara, 16 September 2013", orangtua: "DWI BUDI SETIO", status: "Lulus" },
+  { nama: "JAWAHIR BARRAQ ASYRAF", nisn: "0139642122", nis: "741", ttl: "Banjarnegara, 8 Oktober 2013", orangtua: "NURUL HADI", status: "Lulus" },
+  { nama: "KHAIRUL NURROHMAN", nisn: "0121240309", nis: "724", ttl: "Banjarnegara, 20 Februari 2013", orangtua: "MOHAMAD JUMHAN", status: "Lulus" },
+  { nama: "RAFA KURNIA FADIL", nisn: "0146922644", nis: "742", ttl: "Banjarnegara, 22 Juni 2014", orangtua: "SIMAT", status: "Lulus" },
+  { nama: "RAFI JONATHAN RIFALDI", nisn: "0132451825", nis: "743", ttl: "Banjarnegara, 20 November 2013", orangtua: "PONIJO", status: "Lulus" },
+  { nama: "SYAFITRI AHZAM RAMADANI", nisn: "0138238460", nis: "744", ttl: "Banjarnegara, 8 Agustus 2013", orangtua: "MISKAM", status: "Lulus" },
+  { nama: "ZUL FIAN IBRAHIM", nisn: "0134460871", nis: "745", ttl: "Banjarnegara, 2 November 2013", orangtua: "PUJIONO", status: "Lulus" }
+];
+
+function checkEnter(event) {
+  if (event.key === "Enter") {
+    cekKelulusan();
+  }
+}
+
+function cekKelulusan() {
+  const namaInput = document.getElementById('nama').value.toUpperCase().trim();
+  const hasil = document.getElementById('hasil');
+
+  if (namaInput === "") {
+    hasil.style.display = 'block';
+    hasil.className = 'result tidak';
+    hasil.innerHTML = `<h2>Nama Tidak Boleh Kosong</h2><p>Silakan masukkan nama siswa terlebih dahulu.</p>`;
+    return;
+  }
+
+  // Menggunakan .includes agar pencarian nama lebih fleksibel (tidak sensitif spasi ganda/ketik nama depan saja bisa)
+  const siswa = dataSiswa.find(s => s.nama.includes(namaInput));
+
+  if (siswa) {
+    hasil.style.display = 'block';
+    hasil.className = 'result lulus';
+
+    // Merapikan visualisasi data info menggunakan struktur kolom kiri-kanan (flexbox)
+    hasil.innerHTML = `
+      <h2>Selamat!</h2>
+      <div class="status">${siswa.status.toUpperCase()}</div>
+
+      <div class="info">
+        <p><b>Nama Siswa</b> <span>${siswa.nama}</span></p>
+        <p><b>NIS</b> <span>${siswa.nis}</span></p>
+        <p><b>NISN</b> <span>${siswa.nisn}</span></p>
+        <p><b>Tempat, Tgl Lahir</b> <span>${siswa.ttl}</span></p>
+        <p><b>Orang Tua / Wali</b> <span>${siswa.orangtua}</span></p>
+      </div>
+    `;
+
+    // Efek Selebrasi Confetti
+    confetti({ particleCount: 150, spread: 80, origin: { y: 0.6 } });
+    setTimeout(() => {
+      confetti({ particleCount: 100, angle: 60, spread: 60, origin: { x: 0 } });
+      confetti({ particleCount: 100, angle: 120, spread: 60, origin: { x: 1 } });
+    }, 400);
+
+  } else {
+    hasil.style.display = 'block';
+    hasil.className = 'result tidak';
+    hasil.innerHTML = `
+      <h2>Data Tidak Ditemukan</h2>
+      <p>Nama "<b>${namaInput}</b>" tidak sesuai dengan data sistem. Coba ketik nama depan atau periksa kembali ejaannya.</p>
+    `;
+  }
+}
+</script>
+
+</body>
+</html>
